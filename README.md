@@ -31,7 +31,7 @@ npm ci
 ```
 npx supabase login
 npx supabase link --project-ref TU_PROJECT_REF
-npx supabase db push
+npx supabase db push --remote
 ```
 
 ### 3. Variables
@@ -75,7 +75,7 @@ Cada cambio que entra en `main` se comprueba y se publica en GitHub Pages. La pr
 3. **Settings → Branches**: protege `main` para exigir pull request y CI en verde.
 4. Cuando todos tengáis cuenta, en Supabase, **Authentication → Sign In / Providers**, desactiva *Allow new users to sign up*. La web es pública y cualquiera que la encuentre podría registrarse.
 
-Las migraciones de producción se aplican a mano desde `main` (`npx supabase db push`), **antes** de publicar el código que las necesita.
+Las migraciones de producción se aplican a mano desde `main` (`npx supabase db push --remote`), **antes** de publicar el código que las necesita.
 
 ### Contraseñas olvidadas
 

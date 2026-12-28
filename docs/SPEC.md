@@ -460,7 +460,7 @@ Antes de construir todas las pantallas, haz **Hoy y Cantidad** con datos de ejem
 
 - `.github/workflows/ci.yml`: en cada pull request y en las ramas `dev-*`, ejecuta `npm ci`, `npm run check` y los e2e.
 - `.github/workflows/deploy.yml`: al entrar en `main`, comprueba, compila y publica con las acciones oficiales de Pages. Usa sus versiones mayores actuales y los permisos mínimos.
-- Las migraciones de producción se aplican **a mano** desde `main` (`npx supabase db push`), antes de desplegar el código que las necesita.
+- Las migraciones de producción se aplican **a mano** desde `main` (`npx supabase db push --remote`), antes de desplegar el código que las necesita.
 - Solo `main` se publica. Las ramas se prueban en local.
 - Playwright usa respuestas simuladas de Supabase y Open Food Facts. El CI no depende de servicios externos ni de claves.
 
