@@ -12,3 +12,4 @@ supabase/.temp/
 supabase/.branches/
 *.local
 .DS_Store
+dist-e2e/
