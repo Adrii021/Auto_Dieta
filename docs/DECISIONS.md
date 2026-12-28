@@ -27,3 +27,8 @@ Qué, por qué y qué se descartó. Las decisiones de partida están en [SPEC.md
 ## Avisos conocidos
 
 - `npm audit` señala 4 avisos moderados en `minimatch`, dentro de `workbox-build`. Solo se usa al compilar; no llega a la web publicada.
+
+## Después de publicar
+
+- **Un solo proyecto de Supabase** para desarrollo y para la web, en vez de los dos de B3. Es más sencillo para dos personas; a cambio, una migración se nota en la web al instante. Si empieza a molestar, se crea otro para desarrollo.
+- **Las pull requests se fusionan con merge commit**, no con *squash*: `dev-adrian` y `dev-alvaro` son permanentes, y con *squash* git no reconocería lo que ya se ha fusionado.

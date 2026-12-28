@@ -87,6 +87,8 @@ El plan gratuito de Supabase pausa los proyectos tras una semana con poca activi
 
 ## Colaborar
 
+**Si vas a trabajar en el proyecto, empieza por [docs/COLABORAR.md](docs/COLABORAR.md).** En resumen:
+
 - `main` es la versión publicada y solo se entra por pull request. Cada persona trabaja en su rama: `dev-adrian` y `dev-alvaro`.
 - Pull requests pequeñas y de un solo tema. Después de cada una, actualiza tu rama desde `main` enseguida.
 - Commits con [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`…

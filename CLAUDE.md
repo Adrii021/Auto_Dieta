@@ -9,6 +9,8 @@ El nombre visible, "Auto Dieta", vive en una sola constante (`src/config/app.ts`
 
 Este archivo contiene las **reglas permanentes**: se aplican siempre, en todas las ramas. La especificación de la base (B1 a B14) está en [docs/SPEC.md](docs/SPEC.md); las decisiones, en [docs/DECISIONS.md](docs/DECISIONS.md).
 
+**Estado:** la base (v0.1.0) está terminada y publicada. Ahora Adrián y Álvaro la amplían por separado, cada uno en su rama. Cómo se trabaja: [docs/COLABORAR.md](docs/COLABORAR.md).
+
 ---
 
 # PARTE A. REGLAS PERMANENTES
@@ -18,11 +20,12 @@ Este archivo contiene las **reglas permanentes**: se aplican siempre, en todas l
 - Habla en español. Interfaz en español de España. Código, nombres de archivo y tipos en inglés; el valor `racion`, que ya está en la base de datos, se queda así.
 - **Pregunta antes de decidir** cuando la respuesta cambie lo que ve el usuario, el modelo de datos, los costes o la seguridad. Haz las preguntas juntas, con una opción recomendada. Los detalles pequeños y reversibles los decides tú y los cuentas al terminar.
 - Si algo de este documento resulta ser incorrecto o está desfasado, dilo y propón el cambio. No lo esquives en silencio.
-- Trabaja por fases ([B12](docs/SPEC.md)). Al acabar cada una: pasa `npm run check`, haz commit, resume lo hecho en pocas líneas y espera el visto bueno antes de la siguiente.
+- Antes de tocar nada, mira en qué rama estás. Se trabaja en `dev-adrian` o `dev-alvaro`, nunca en `main`; si no sabes con quién hablas, pregúntalo.
+- Haz cambios pequeños y de un solo tema. Al acabar cada uno: pasa `npm run check`, haz commit y resume lo hecho en pocas líneas. Si es grande, acuerda antes las partes.
 - No digas que algo funciona sin haberlo ejecutado. Si algo no lo puedes comprobar (la cámara de un móvil real, por ejemplo), dilo y explica cómo probarlo.
-- No añadas funciones que no estén en la especificación. Si se te ocurre algo bueno, apúntalo en `docs/IDEAS.md`.
+- No añadas funciones que no te hayan pedido. Si se te ocurre algo bueno, apúntalo en `docs/IDEAS.md`.
 - No añadas dependencias sin justificar por qué no basta con lo que hay.
-- Pide permiso antes de: el primer push, aplicar migraciones a un proyecto real de Supabase y cualquier acción destructiva.
+- Pide permiso antes de: subir o fusionar algo en `main`, aplicar migraciones a un proyecto real de Supabase y cualquier acción destructiva.
 
 ## A2. Stack
 
@@ -107,7 +110,7 @@ docs/
 - `dev-adrian` y `dev-alvaro`: una para Adrián y otra para Álvaro.
 - Para juntar ideas: PR a `main`, pequeña y con un solo tema. Después, la otra rama se actualiza desde `main` enseguida. Cuanto más tiempo pasen separadas, peor será el conflicto.
 - Commits con [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.
-- **Migraciones:** una migración ya compartida no se edita, se crea otra. El nombre lleva fecha y hora (`npx supabase migration new nombre`) para que no choquen entre ramas. Avisad antes de cambiar una tabla existente.
+- **Migraciones:** una migración ya compartida no se edita, se crea otra. El nombre lleva fecha y hora (`npx supabase migration new nombre`) para que no choquen entre ramas. Avisad antes de cambiar una tabla existente. Hay un solo proyecto de Supabase, el de la web publicada: las aplica Adrián desde `main`.
 - Las decisiones importantes se anotan en `docs/DECISIONS.md`: qué, por qué y qué se descartó.
 
 ## A8. Calidad mínima
