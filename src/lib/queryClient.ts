@@ -38,15 +38,25 @@ export function createUserPersister(userId: string): Persister {
     latest = undefined
   }
 
+  // La app puede cerrarse en cualquier momento: al irse a segundo plano se escribe ya
+  const flushIfHidden = () => {
+    if (document.visibilityState === 'hidden') flush()
+  }
   const stop = () => {
     stopped = true
     clearTimeout(timer)
+    removeEventListener('pagehide', flush)
+    document.removeEventListener('visibilitychange', flushIfHidden)
   }
 
   return {
     persistClient: (client) => {
       if (stopped) return
-      active.set(userId, stop)
+      if (active.get(userId) !== stop) {
+        active.set(userId, stop)
+        addEventListener('pagehide', flush)
+        document.addEventListener('visibilitychange', flushIfHidden)
+      }
       latest = client
       timer ??= setTimeout(flush, WRITE_DELAY_MS)
     },

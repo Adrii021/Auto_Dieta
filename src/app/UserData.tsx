@@ -9,6 +9,8 @@ export function UserData({ userId, children }: { userId: string; children: React
   return (
     <PersistQueryClientProvider
       client={client}
+      // La copia guardada se enseña ya, pero puede ser antigua: siempre se vuelve a pedir
+      onSuccess={() => client.invalidateQueries()}
       persistOptions={{
         persister,
         maxAge: CACHE_MAX_AGE,

@@ -67,3 +67,18 @@ test.describe('sin conexión', () => {
     await expect(mealTotal(page, 'Cena', '78 kcal')).toBeVisible()
   })
 })
+
+test('al abrir, la copia guardada se actualiza con lo que hay en el servidor', async ({ page, supabase }) => {
+  await start(page)
+  await createFood(page, YOGURT)
+  await page.goto('./#/')
+  await expect(meal(page, 'Cena')).toBeVisible()
+  await page.waitForTimeout(1500) // la caché se escribe con un segundo de retraso
+
+  await supabase.db.exec(`
+    insert into diary_entries (user_id, entry_date, meal_id, name, amount, unit, kcal, protein_g, carbs_g, fat_g)
+    select user_id, (now() at time zone 'Europe/Madrid')::date, id, 'Desde otro móvil', 1, 'g', 200, 0, 0, 0
+    from meals where name = 'Cena'`)
+  await page.reload()
+  await mealTotal(page, 'Cena', '200 kcal').waitFor()
+})

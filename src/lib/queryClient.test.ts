@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import type { PersistedClient } from '@tanstack/react-query-persist-client'
 import { clearUserCache, createUserPersister } from './queryClient'
 
@@ -24,9 +25,16 @@ describe('caché por usuario', () => {
     expect(await a.restoreClient()).toEqual(client)
     expect(await b.restoreClient()).toBeUndefined()
   })
+  it('guarda enseguida al pasar a segundo plano', async () => {
+    void createUserPersister('a').persistClient(client)
+    window.dispatchEvent(new Event('pagehide'))
+    await vi.advanceTimersByTimeAsync(0)
+    expect(store.size).toBe(1)
+  })
   it('al salir, una escritura pendiente no la revive', async () => {
     void createUserPersister('a').persistClient(client)
     await clearUserCache('a')
+    window.dispatchEvent(new Event('pagehide'))
     await vi.advanceTimersByTimeAsync(5000)
     expect(store.size).toBe(0)
   })
