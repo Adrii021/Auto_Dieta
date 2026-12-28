@@ -12,13 +12,20 @@ const { version } = JSON.parse(
   readFileSync(new URL('./package.json', import.meta.url), 'utf8'),
 ) as { version: string }
 
+const src = (path: string) => fileURLToPath(new URL(`./src/${path}`, import.meta.url))
+
 export default defineConfig(({ mode }) => {
   const base = loadEnv(mode, process.cwd(), 'VITE_').VITE_BASE_PATH || '/'
 
   return {
     base,
     define: { __APP_VERSION__: JSON.stringify(version) },
-    resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+    resolve: {
+      alias: {
+        '@supabase/realtime-js': src('lib/realtimeStub.ts'),
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+      },
+    },
     plugins: [
       react(),
       tailwindcss(),
@@ -54,11 +61,12 @@ export default defineConfig(({ mode }) => {
         workbox: { globPatterns: ['**/*.{js,css,html,woff2,wasm}'], runtimeCaching: [] },
       }),
     ],
+    build: { chunkSizeWarningLimit: 700 },
     test: {
       globals: true,
       setupFiles: ['./tests/setup.ts'],
       include: ['src/**/*.test.{ts,tsx}', 'tests/db/**/*.test.ts'],
-      environment: 'jsdom',
+      environment: 'node',
       env: { TZ: 'Europe/Madrid' },
     },
   }

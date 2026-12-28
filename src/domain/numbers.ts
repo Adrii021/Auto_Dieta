@@ -20,6 +20,16 @@ export function formatAmount(value: number): string {
   return upToTwo.format(value)
 }
 
+/** Lo que cabe en numeric(8,2), con margen para multiplicar. */
+export const MAX_AMOUNT = 99_999
+
+/** Cantidad de comida: mayor que 0 al redondear a los dos decimales que se guardan. null si no vale. */
+export function parseAmount(text: string): number | null {
+  const value = parseDecimal(text)
+  if (value === null || value > MAX_AMOUNT) return null
+  return Math.round(value * 100) / 100 || null
+}
+
 /** Texto para un campo editable: coma decimal y sin puntos de millar. */
 export function toInputValue(value: number | null | undefined): string {
   return value === null || value === undefined ? '' : String(value).replace('.', ',')

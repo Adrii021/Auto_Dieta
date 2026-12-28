@@ -1,4 +1,4 @@
-import { formatGrams, formatKcal, parseDecimal, toInputValue } from './numbers'
+import { formatGrams, formatKcal, parseAmount, parseDecimal, toInputValue } from './numbers'
 
 describe('parseDecimal', () => {
   it.each([
@@ -9,6 +9,16 @@ describe('parseDecimal', () => {
   it.each(['', '  ', 'abc', '1,2,3', '-4', '1e3', '.', '12a'])('rechaza "%s"', (text) =>
     expect(parseDecimal(text)).toBeNull(),
   )
+})
+
+describe('parseAmount', () => {
+  it('redondea a lo que se guarda y rechaza lo que quedaría en 0', () => {
+    expect(parseAmount('125,126')).toBe(125.13)
+    expect(parseAmount('0')).toBeNull()
+    expect(parseAmount('0,001')).toBeNull()
+    expect(parseAmount('100000')).toBeNull()
+    expect(parseAmount('')).toBeNull()
+  })
 })
 
 describe('formato', () => {

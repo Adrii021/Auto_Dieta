@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { createDb, insertId, USER_A, USER_B, type Run } from './harness'
 
 type Db = Awaited<ReturnType<typeof createDb>>
